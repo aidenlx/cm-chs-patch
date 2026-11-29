@@ -94,17 +94,6 @@ export class ChsPatchSettingTab extends PluginSettingTab {
     return [
       {
         type: "group",
-        heading: "编辑器",
-        items: [
-          {
-            name: "编辑器中文分词",
-            desc: "双击选词、按词移动光标和删除时使用中文分词，关闭后使用 Obsidian 默认行为，立即生效，不影响 Vim 模式和其他插件调用分词功能",
-            control: { type: "toggle", key: "editorPatch" },
-          },
-        ],
-      },
-      {
-        type: "group",
         heading: "结巴分词",
         items: [
           {
@@ -173,6 +162,17 @@ export class ChsPatchSettingTab extends PluginSettingTab {
             name: "使用英文标点查找中文标点",
             desc: "Vim 普通模式下 f/t 支持对应中文标点，重启 Obsidian 后生效",
             control: { type: "toggle", key: "moveTillChinesePunctuation" },
+          },
+        ],
+      },
+      {
+        type: "group",
+        heading: "编辑器",
+        items: [
+          {
+            name: "编辑器中文分词",
+            desc: "双击选词、按词移动光标和删除时使用中文分词，不影响 Vim 模式和其他插件调用分词功能",
+            control: { type: "toggle", key: "editorPatch" },
           },
         ],
       },
