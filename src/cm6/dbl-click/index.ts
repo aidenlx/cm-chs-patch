@@ -24,6 +24,7 @@ export const dblClickPatch = (plugin: CMChsPatch) => {
   const dblClickPatch = EditorView.mouseSelectionStyle.of((view, event) => {
     // Only handle double clicks
     if (event.button !== 0 || event.detail !== 2) return null;
+    if (!plugin.settings.editorPatch) return null;
 
     // basicMouseSelection from @codemirror/view 6.43.13, src/input.ts.
     const start = queryPos(view, event),

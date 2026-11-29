@@ -15,6 +15,7 @@ const setupCM6 = (plugin: CMChsPatch) => {
       wordAt: (next) =>
         function (this: EditorState, pos: number) {
           const srcRange = next.call(this, pos);
+          if (!plugin.settings.editorPatch) return srcRange;
           return cm6GetChsSeg(plugin, pos, srcRange, this) ?? srcRange;
         },
     }),
@@ -25,6 +26,7 @@ const setupCM6 = (plugin: CMChsPatch) => {
       moveByGroup: (next) =>
         function (this: EditorView, start: SelectionRange, forward: boolean) {
           const dest = next.call(this, start, forward);
+          if (!plugin.settings.editorPatch) return dest;
           const destPos = plugin.getSegDestFromGroup(
             start.head,
             dest.head,

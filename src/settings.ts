@@ -9,6 +9,7 @@ import GoToDownloadModal from "./install-guide";
 import { listWasmVersions, deleteWasm } from "./wasm-cache";
 
 export interface ChsPatchSetting {
+  editorPatch: boolean;
   useJieba: boolean;
   hmm: boolean;
   dict: string;
@@ -17,6 +18,7 @@ export interface ChsPatchSetting {
 }
 
 export const DEFAULT_SETTINGS: ChsPatchSetting = {
+  editorPatch: true,
   useJieba: false,
   hmm: false,
   dict: "",
@@ -90,6 +92,17 @@ export class ChsPatchSettingTab extends PluginSettingTab {
     const usesJieba = () =>
       this.plugin.settings.useJieba || !window.Intl?.Segmenter;
     return [
+      {
+        type: "group",
+        heading: "编辑器",
+        items: [
+          {
+            name: "编辑器中文分词",
+            desc: "双击选词、按词移动光标和删除时使用中文分词，关闭后使用 Obsidian 默认行为，立即生效，不影响 Vim 模式和其他插件调用分词功能",
+            control: { type: "toggle", key: "editorPatch" },
+          },
+        ],
+      },
       {
         type: "group",
         heading: "结巴分词",
