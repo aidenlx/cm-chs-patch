@@ -171,7 +171,7 @@ export class ChsPatchSettingTab extends PluginSettingTab {
         items: [
           {
             name: "编辑器中文分词",
-            desc: "双击选词、按词移动光标和删除时使用中文分词，不影响 Vim 模式和其他插件调用分词功能",
+            desc: "双击选词、按词移动光标和删除时使用中文分词，关闭时其他插件仍可使用中文分词",
             control: { type: "toggle", key: "editorPatch" },
           },
         ],
