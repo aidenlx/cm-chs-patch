@@ -9,6 +9,10 @@ Special Thanks to [@fengkx](https://github.com/fengkx) for [jieba-wasm module](h
 
 注意：从 v1.8.0 开始，默认分词引擎由结巴分词更换为系统自带分词引擎，结巴分词不再是必备组件，若你需要结合 [omnisearch](https://github.com/scambier/obsidian-omnisearch) 插件使用，或仍需要使用结巴分词提供的更精确的分词结果，以及新词发现、自定义词库功能，请在设置打开选项后，按照弹窗提示进行安装（若系统不提供分词引擎，无论选项是否打开，本插件仍会提示安装结巴分词）
 
+The **编辑器中文分词** setting (on by default) controls Chinese word splitting for double-click selection, word-wise cursor movement, and word deletion in the editor. Turn it off to keep Obsidian's default editing behavior while other plugins, such as Omnisearch, continue to use this plugin's word splitting. It takes effect immediately and does not change the Vim mode settings.
+
+设置中的「编辑器中文分词」（默认开启）控制编辑器内双击选词、按词移动光标和按词删除的中文分词。关闭后编辑器恢复 Obsidian 默认行为，Omnisearch 等插件仍可调用本插件分词。切换后立即生效，不影响 Vim 模式设置。
+
 After disabling this plugin, fully reload Obsidian to remove its Vim mode patches.
 
 禁用本插件后，需要完全重新加载 Obsidian 才能移除 Vim 模式补丁。

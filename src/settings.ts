@@ -9,6 +9,7 @@ import GoToDownloadModal from "./install-guide";
 import { listWasmVersions, deleteWasm } from "./wasm-cache";
 
 export interface ChsPatchSetting {
+  editorPatch: boolean;
   useJieba: boolean;
   hmm: boolean;
   dict: string;
@@ -17,6 +18,7 @@ export interface ChsPatchSetting {
 }
 
 export const DEFAULT_SETTINGS: ChsPatchSetting = {
+  editorPatch: true,
   useJieba: false,
   hmm: false,
   dict: "",
@@ -76,6 +78,7 @@ export class ChsPatchSettingTab extends PluginSettingTab {
   async setControlValue(key: string, value: unknown): Promise<void> {
     await super.setControlValue(key, value);
     this.refreshDomState();
+    if (key === "editorPatch") this.plugin.syncEditorPatch();
     if (key === "useJieba") {
       try {
         await this.plugin.applySegmenter();
@@ -160,6 +163,17 @@ export class ChsPatchSettingTab extends PluginSettingTab {
             name: "使用英文标点查找中文标点",
             desc: "Vim 普通模式下 f/t 支持对应中文标点，重启 Obsidian 后生效",
             control: { type: "toggle", key: "moveTillChinesePunctuation" },
+          },
+        ],
+      },
+      {
+        type: "group",
+        heading: "编辑器",
+        items: [
+          {
+            name: "编辑器中文分词",
+            desc: "双击选词、按词移动光标和删除时使用中文分词，关闭时其他插件仍可使用中文分词",
+            control: { type: "toggle", key: "editorPatch" },
           },
         ],
       },
