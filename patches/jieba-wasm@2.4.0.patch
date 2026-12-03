@@ -1,5 +1,5 @@
 diff --git a/pkg/web/jieba_rs_wasm.js b/pkg/web/jieba_rs_wasm.js
-index 7281ce643d1614e89b81e147588fd5967aa0a1cb..84ea6e9148977ad8cabb71817118a425f1d87fcf 100644
+index 7281ce643d1614e89b81e147588fd5967aa0a1cb..750220ff1fa920608a8860db6166bcd67131b621 100644
 --- a/pkg/web/jieba_rs_wasm.js
 +++ b/pkg/web/jieba_rs_wasm.js
 @@ -419,7 +419,7 @@ async function __wbg_init(module_or_path) {
@@ -11,3 +11,22 @@ index 7281ce643d1614e89b81e147588fd5967aa0a1cb..84ea6e9148977ad8cabb71817118a425
      }
      const imports = __wbg_get_imports();
  
+@@ -437,2 +437,9 @@
++// Discard an unpublished, partially restored instance before retrying initialization.
++export function discardInstance() {
++    wasm = undefined;
++    cachedDataViewMemory0 = null;
++    cachedUint8ArrayMemory0 = null;
++}
++
+ export { initSync };
+ export default __wbg_init;
+diff --git a/pkg/web/jieba_rs_wasm.d.ts b/pkg/web/jieba_rs_wasm.d.ts
+--- a/pkg/web/jieba_rs_wasm.d.ts
++++ b/pkg/web/jieba_rs_wasm.d.ts
+@@ -71,3 +71,5 @@
+ * @returns {Promise<InitOutput>}
+ */
+ export default function __wbg_init (module_or_path?: { module_or_path: InitInput | Promise<InitInput> } | InitInput | Promise<InitInput>): Promise<InitOutput>;
++
++export function discardInstance(): void;
