@@ -11,6 +11,7 @@
     "dev": "vite build --watch --mode development",
     "build": "vite build --mode production",
     "typecheck": "tsc --noEmit",
+    "test": "node --test tests/",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt --check",

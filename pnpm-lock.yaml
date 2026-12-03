@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  jieba-wasm@2.4.0: 95f4e5d34da5b037566e83806cd8022a93106a390d853b895a3a0e896d791833
+  jieba-wasm@2.4.0: 050c97f8da78cd3ca69484f502a52b9a51236741d9da867c8bd7f88724922623
 
 importers:
 
@@ -16,7 +16,7 @@ importers:
         version: 8.0.4
       jieba-wasm:
         specifier: ^2.4.0
-        version: 2.4.0(patch_hash=95f4e5d34da5b037566e83806cd8022a93106a390d853b895a3a0e896d791833)
+        version: 2.4.0(patch_hash=050c97f8da78cd3ca69484f502a52b9a51236741d9da867c8bd7f88724922623)
       monkey-around:
         specifier: ^2.3.0
         version: 2.3.0
@@ -5311,7 +5311,7 @@ snapshots:
       has-symbols: 1.1.0
       set-function-name: 2.0.2
 
-  jieba-wasm@2.4.0(patch_hash=95f4e5d34da5b037566e83806cd8022a93106a390d853b895a3a0e896d791833): {}
+  jieba-wasm@2.4.0(patch_hash=050c97f8da78cd3ca69484f502a52b9a51236741d9da867c8bd7f88724922623): {}
 
   jiti@2.6.1:
     optional: true
