@@ -78,6 +78,7 @@ export class ChsPatchSettingTab extends PluginSettingTab {
   async setControlValue(key: string, value: unknown): Promise<void> {
     await super.setControlValue(key, value);
     this.refreshDomState();
+    if (key === "editorPatch") this.plugin.syncEditorPatch();
     if (key === "useJieba") {
       try {
         await this.plugin.applySegmenter();

@@ -71,10 +71,8 @@ export const patchKeymap = (plugin: CMChsPatch) => {
     return _pos;
   }
 
-  const deleteByGroup = (target: CommandTarget, forward: boolean) => {
-    // returning false lets the key fall through to Obsidian's own bindings
-    if (!plugin.settings.editorPatch) return false;
-    return deleteBy(target, (range) => {
+  const deleteByGroup = (target: CommandTarget, forward: boolean) =>
+    deleteBy(target, (range) => {
       const start = range.head;
       let pos = start;
       const { state } = target,
@@ -104,7 +102,6 @@ export const patchKeymap = (plugin: CMChsPatch) => {
       // #endregion
       return pos;
     });
-  };
 
   /// Delete the selection or backward until the end of the next
   /// [group](#view.EditorView.moveByGroup), only skipping groups of

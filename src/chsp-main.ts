@@ -1,6 +1,7 @@
+import type { Extension } from "@codemirror/state";
 import { Notice, Plugin } from "obsidian";
 import { VimPatcher } from "./chsp-vim";
-import setupCM6 from "./cm6";
+import { EditorPatch } from "./cm6";
 import GoToDownloadModal from "./install-guide";
 import { cut, cutForSearch, initJieba } from "./jieba";
 import { ChsPatchSettingTab, DEFAULT_SETTINGS } from "./settings";
@@ -15,6 +16,8 @@ export default class CMChsPatch extends Plugin {
   private patchesInstalled = false;
   private active = false;
   private settingTab?: ChsPatchSettingTab;
+  private readonly editorExtensions: Extension[] = [];
+  private editorPatch?: EditorPatch;
 
   async libExists(): Promise<boolean> {
     return (await this.loadLib()) !== null;
@@ -22,6 +25,7 @@ export default class CMChsPatch extends Plugin {
 
   async onload() {
     this.active = true;
+    this.registerEditorExtension(this.editorExtensions);
     await this.loadSettings();
     this.settingTab = new ChsPatchSettingTab(this);
     this.addSettingTab(this.settingTab);
@@ -40,9 +44,22 @@ export default class CMChsPatch extends Plugin {
 
   private enablePatches() {
     if (!this.active || this.patchesInstalled) return;
-    setupCM6(this);
     this.addChild(new VimPatcher(this));
     this.patchesInstalled = true;
+    this.syncEditorPatch();
+  }
+
+  /** Installs or removes the editor patches to match `settings.editorPatch`. */
+  syncEditorPatch() {
+    const enabled = this.patchesInstalled && this.settings.editorPatch;
+    if (enabled && !this.editorPatch) {
+      this.editorPatch = this.addChild(
+        new EditorPatch(this, this.editorExtensions),
+      );
+    } else if (!enabled && this.editorPatch) {
+      this.removeChild(this.editorPatch);
+      this.editorPatch = undefined;
+    }
   }
 
   async applySegmenter() {
